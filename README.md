@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FeatureFlags Pro - Financial Data Platform
+
+A complete financial data web platform built with Next.js, SQLite, and Tailwind CSS.
+matches functionality of featurehub.io.
+
+## Tech Stack
+
+- **Framework**: Next.js 14+ (App Router)
+- **Database**: SQLite (via Prisma)
+- **Authentication**: NextAuth.js v4 (Credentials + JWT)
+- **Styling**: Tailwind CSS v4 (Dark Mode optimized)
+- **i18n**: next-intl (Middleware + JSON messages)
+- **State**: TanStack Query
 
 ## Getting Started
 
-First, run the development server:
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Environment Setup**
+   Ensure `.env` exists:
+   ```env
+   DATABASE_URL="file:./dev.db"
+   NEXTAUTH_SECRET="your-secret-key"
+   NEXTAUTH_URL="http://localhost:3000"
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Database Setup**
+   Generate Client and Push Schema:
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. **Seed Database**
+   Creates Admin user (`admin@featureflags.com` / `@Abc123456`) and Languages.
+   ```bash
+   npx tsx prisma/seed.ts
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+5. **Run Development Server**
+   ```bash
+   npm run dev
+   ```
+   Visit `http://localhost:3000`.
+   - Admin Dashboard: `/en/admin` (Sign in with Admin credentials)
+   - Public Pages: `/en`, `/en/stocks`
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `app/[locale]`: Main application routes (pages, layouts)
+- `prisma/schema.prisma`: Database Schema
+- `lib/auth.ts`: NextAuth configuration
+- `i18n`: Internationalization config
+- `messages`: Translation JSON files
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment (VPS + Nginx)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Build**
+   ```bash
+   npm run build
+   ```
 
-## Deploy on Vercel
+2. **Start with PM2**
+   ```bash
+   npm install -g pm2
+   pm2 start npm --name "featureflags-pro" -- start
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Nginx Config**
+   ```nginx
+   server {
+       listen 80;
+       server_name yourdomain.com;
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+       location / {
+           proxy_pass http://localhost:3000;
+           proxy_http_version 1.1;
+           proxy_set_header Upgrade $http_upgrade;
+           proxy_set_header Connection 'upgrade';
+           proxy_set_header Host $host;
+           proxy_cache_bypass $http_upgrade;
+       }
+   }
+   ```

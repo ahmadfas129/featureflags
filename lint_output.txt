@@ -1,0 +1,51 @@
+
+C:\batch 4\featureflags-pro\app\[locale]\admin\layout.tsx
+  15:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\batch 4\featureflags-pro\app\[locale]\auth\signin\page.tsx
+  45:18  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\batch 4\featureflags-pro\app\[locale]\auth\signup\page.tsx
+  33:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\batch 4\featureflags-pro\app\[locale]\docs\page.tsx
+  3:8  warning  'Link' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\batch 4\featureflags-pro\app\[locale]\page.tsx
+  12:9  warning  't' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+  17:7  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\batch 4\featureflags-pro\app\[locale]\page.tsx:17:7
+  15 |   useEffect(() => {
+  16 |     if (searchParams.get('success') === 'true') {
+> 17 |       setShowSuccess(true);
+     |       ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  18 |       setTimeout(() => setShowSuccess(false), 5000);
+  19 |     }
+  20 |   }, [searchParams]);  react-hooks/set-state-in-effect
+
+C:\batch 4\featureflags-pro\app\api\checkout\route.ts
+  39:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  45:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\batch 4\featureflags-pro\app\providers.tsx
+  17:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\batch 4\featureflags-pro\lib\auth.ts
+  59:34  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  60:34  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\batch 4\featureflags-pro\lib\stripe.ts
+  4:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\batch 4\featureflags-pro\types\next-auth.d.ts
+  1:8  warning  'NextAuth' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 13 problems (9 errors, 4 warnings)
+

@@ -1,0 +1,23 @@
+
+C:\batch 4\featureflags-pro\app\[locale]\auth\signin\page.tsx
+  45:18  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\batch 4\featureflags-pro\app\[locale]\auth\signup\page.tsx
+  34:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\batch 4\featureflags-pro\app\[locale]\docs\page.tsx
+  3:8  warning  'Link' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\batch 4\featureflags-pro\app\[locale]\page.tsx
+  12:9  warning  't' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\batch 4\featureflags-pro\app\api\checkout\route.ts
+  48:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  49:31  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  49:62  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\batch 4\featureflags-pro\types\next-auth.d.ts
+  1:8  warning  'NextAuth' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 8 problems (4 errors, 4 warnings)
+

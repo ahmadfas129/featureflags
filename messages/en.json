@@ -1,0 +1,18 @@
+{
+    "HomePage": {
+        "title": "Financial Data for Everyone",
+        "subtitle": "Real-time stock, crypto, forex, and commodities data."
+    },
+    "Navbar": {
+        "dashboard": "Dashboard",
+        "login": "SaaS Login",
+        "logout": "Logout",
+        "search": "Search markets...",
+        "pricing": "Pricing",
+        "docs": "Docs",
+        "blog": "Blog",
+        "roadmap": "Public Roadmap",
+        "more": "More",
+        "github": "Github"
+    }
+}

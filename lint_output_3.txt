@@ -1,0 +1,15 @@
+
+C:\batch 4\featureflags-pro\app\[locale]\auth\signin\page.tsx
+  45:18  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\batch 4\featureflags-pro\app\[locale]\docs\page.tsx
+  3:8  warning  'Link' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\batch 4\featureflags-pro\app\[locale]\page.tsx
+  12:9  warning  't' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\batch 4\featureflags-pro\types\next-auth.d.ts
+  1:8  warning  'NextAuth' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 4 problems (0 errors, 4 warnings)
+
